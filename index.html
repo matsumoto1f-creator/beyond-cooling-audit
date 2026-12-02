@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website audit for Beyond Cooling | Kill Everything Digital</title>
+<meta name="description" content="Eight fixes for beyondcooling.com, already built, with a rebuilt home page to look at.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Website audit for Beyond Cooling">
+<meta property="og:description" content="Eight fixes for your website, already built.">
+<meta property="og:image" content="https://matsumoto1f-creator.github.io/beyond-cooling-audit/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eee8db">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --cream:#eee8db; --ink:#0b0e11; --ink-2:#55534d; --rule:rgba(11,14,17,.16); --accent:#f05a1e; --ok:#1a6b33; --amber:#8a5a00;
+  --u:min(100vw / 1440, 100svh / 900);
+  --pad:max(20px, calc(72 * var(--u)));
+  --ease:cubic-bezier(.22,1,.36,1);
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-optical-sizing:auto;font-size:clamp(16px, calc(16.5 * var(--u)), 18px);line-height:1.6;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .04 0 0 0 0 .05 0 0 0 0 .07 .55 0 0 0 -.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.label,.n,.st,.top,.method{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+.top{display:flex;justify-content:space-between;gap:16px;padding:22px var(--pad);border-bottom:1px solid var(--rule)}
+.top span:last-child{color:var(--ink-2)}
+
+.hero{padding:max(40px, calc(96 * var(--u))) var(--pad) max(48px, calc(104 * var(--u)))}
+.label{margin:0;color:var(--ink-2)}
+h1{margin:calc(28 * var(--u)) 0 0;max-width:8em;font-size:max(40px, calc(132 * var(--u)));font-weight:800;line-height:.95;letter-spacing:-.045em;text-wrap:balance}
+.sub{margin:max(20px, calc(36 * var(--u))) 0 0;max-width:40ch;font-size:clamp(18px, calc(22 * var(--u)), 24px);line-height:1.45}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:max(24px, calc(40 * var(--u)));padding:0 24px;background:var(--accent);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;border-radius:2px;transition:transform .5s var(--ease),background-color .5s var(--ease)}
+.btn:hover{background:#f46a32;transform:translateY(-1px)}
+
+.block{padding:max(56px, calc(120 * var(--u))) var(--pad);border-top:1px solid var(--rule)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:16px calc(40 * var(--u));align-items:baseline;margin-bottom:max(28px, calc(56 * var(--u)))}
+h2{margin:0;max-width:20ch;font-size:clamp(30px, calc(60 * var(--u)), 72px);font-weight:750;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+
+.finds{list-style:none;margin:0;padding:0}
+.finds li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:8px calc(40 * var(--u));padding:max(18px, calc(28 * var(--u))) 0;border-top:1px solid var(--rule)}
+.finds li:last-child{border-bottom:1px solid var(--rule)}
+.finds .n{color:var(--ink-2);padding-top:.5em}
+.finds h3{margin:0;font-size:clamp(20px, calc(28 * var(--u)), 32px);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.finds p{margin:8px 0 0;max-width:62ch;color:#2b2a27}
+.st{display:inline-flex;align-items:center;gap:8px;margin-top:12px}
+.st::before{content:"";width:8px;height:8px;background:currentColor}
+.st.ok{color:var(--ok)}
+.st.own{color:var(--amber)}
+
+.rebuilt{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:max(32px, calc(64 * var(--u))) calc(72 * var(--u));align-items:center}
+.shots{position:relative;margin:0 0 max(28px, calc(48 * var(--u)))}
+.shots .desk img{display:block;width:100%;height:auto;border:1px solid var(--rule);box-shadow:0 40px 70px -40px rgba(11,14,17,.45)}
+.shots .phone{position:absolute;right:-3%;bottom:-9%;width:24%}
+.shots .phone img{display:block;width:100%;height:auto;border:5px solid var(--ink);border-radius:18px;box-shadow:0 30px 50px -24px rgba(11,14,17,.55)}
+.shots figcaption{margin-top:max(40px, calc(64 * var(--u)));padding-right:34%;font-size:14px;color:var(--ink-2)}
+.points{list-style:none;margin:0;padding:0}
+.points li{padding:14px 0;border-top:1px solid var(--rule)}
+.points li:last-child{border-bottom:1px solid var(--rule)}
+.open{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;font-weight:700;text-underline-offset:5px}
+
+.asks{list-style:none;margin:0;padding:0;counter-reset:a;columns:2;column-gap:calc(72 * var(--u))}
+.asks li{counter-increment:a;break-inside:avoid;display:grid;grid-template-columns:44px minmax(0,1fr);padding:14px 0;border-top:1px solid var(--rule)}
+.asks li::before{content:counter(a, decimal-leading-zero);font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink-2);padding-top:.35em}
+
+.start p:not(.label){margin:0;max-width:44ch;font-size:clamp(18px, calc(22 * var(--u)), 24px);line-height:1.45}
+
+.close{padding:max(64px, calc(140 * var(--u))) var(--pad);background:var(--ink);color:var(--cream)}
+.close .again{margin:0;max-width:12em;font-size:max(36px, calc(96 * var(--u)));font-weight:800;line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+.close .btn:focus-visible{outline-color:var(--cream)}
+.sig{margin:max(28px, calc(48 * var(--u))) 0 0;font-size:15px;color:rgba(238,232,219,.8)}
+.sig a{color:var(--cream);white-space:nowrap}
+.method{margin:18px 0 0;max-width:80ch;line-height:1.7;color:rgba(238,232,219,.66);text-transform:none;letter-spacing:.02em}
+
+.foot{padding:8px var(--pad) calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--rule);font-size:14px;color:var(--ink-2)}
+.foot p{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 .35em}
+.foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:4px}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (max-width:900px){
+  .head,.finds li{grid-template-columns:minmax(0,1fr)}
+  .finds .n{padding-top:0}
+  .rebuilt{grid-template-columns:minmax(0,1fr)}
+  .asks{columns:1}
+  .shots .phone{width:30%;right:2%;bottom:-12%}
+}
+@media (max-width:560px){
+  .top{flex-direction:column;gap:4px}
+  h1{font-size:11.2vw}
+  .btn{display:flex;justify-content:center}
+}
+</style>
+</head>
+<body>
+<header class="top"><span>Kill Everything Digital</span><span>Website audit &middot; December 1, 2026</span></header>
+
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <p class="label">For Alan Cheung &middot; Beyond Cooling &middot; beyondcooling.com</p>
+    <h1 id="h1">Eight fixes for your website, already built.</h1>
+    <p class="sub">We checked beyondcooling.com on a computer and a phone. Here is what makes it harder for customers to call you, and a rebuilt home page that fixes it. Nothing on your live site has been changed.</p>
+    <a class="btn" href="sms:+19087658526">Text Asad: 908-765-8526</a>
+  </section>
+
+  <section class="block" aria-labelledby="found-t">
+    <div class="head"><p class="label">01 &middot; What we found</p><h2 id="found-t">Ten things make it harder to call you. Eight are fixed in the rebuild.</h2></div>
+    <ol class="finds">
+      <li><span class="n">01</span><div><h3>Nothing at the top says what you do.</h3><p>The first screen of your home page is your logo inside a slideshow add-on. In Chrome it stayed blank white for about 3 seconds before the logo appeared. On a 1024-pixel laptop screen the logo is cut off at &ldquo;Coolin&rdquo;, and on a phone the line under it runs off the edge.</p><p class="st ok">Rebuilt.</p></div></li>
+      <li><span class="n">02</span><div><h3>On a computer, your number cannot be clicked.</h3><p>212-966-0483 is printed three times on the home page as plain text. Phones get tap-to-call; computers get nothing to click.</p><p class="st ok">Rebuilt.</p></div></li>
+      <li><span class="n">03</span><div><h3>The Testimonials button does not reach your testimonial.</h3><p>We clicked it, and the page stays at the top. Tina Wang&rsquo;s review sits near the bottom of the page.</p><p class="st ok">Rebuilt.</p></div></li>
+      <li><span class="n">04</span><div><h3>Two pages are called &ldquo;Mysite&rdquo;.</h3><p>The Services and Financing pages still carry the website builder&rsquo;s placeholder name, so the titles that browser tabs and search results use read &ldquo;SERVICES | Mysite&rdquo; and &ldquo;FINANCING | Mysite&rdquo;.</p><p class="st ok">Rebuilt.</p></div></li>
+      <li><span class="n">05</span><div><h3>Your strongest credential is hidden.</h3><p>Being a Mitsubishi Electric Diamond Commercial Contractor appears only on a page called Financing.</p><p class="st ok">Rebuilt.</p></div></li>
+      <li><span class="n">06</span><div><h3>Your best answers are on the About page.</h3><p>The $200 visit, a visit within 2&ndash;3 business days, the free second look, and the area you cover (New York City and Long Island) appear only on About, under the story.</p><p class="st ok">Rebuilt.</p></div></li>
+      <li><span class="n">07</span><div><h3>The home page is heavy.</h3><p>It loads 1.1 MB in 142 files, about 790 KB of it code, to show five sections. The rebuilt page is one 21 KB file plus a typeface.</p><p class="st ok">Rebuilt.</p></div></li>
+      <li><span class="n">08</span><div><h3>The footer says &copy; 2013.</h3><p>It reads as a site that has not been updated since 2013.</p><p class="st ok">Rebuilt.</p></div></li>
+      <li><span class="n">09</span><div><h3>Duct cleaning is on the home page but not on Services.</h3><p>The home page lists &ldquo;Duct Cleaning and Repair&rdquo;; the Services page describes ductwork installation only. The rebuild follows the home page until you tell us.</p><p class="st own">Needs the owner</p></div></li>
+      <li><span class="n">10</span><div><h3>One review, and no photos of your work.</h3><p>The site has one testimonial, and no photos of real jobs, no hours, no email address and no licence or insurance line.</p><p class="st own">Needs the owner</p></div></li>
+    </ol>
+  </section>
+
+  <section class="block" aria-labelledby="rebuilt-t">
+    <div class="head"><p class="label">02 &middot; The rebuilt page</p><h2 id="rebuilt-t">Your home page, rebuilt around your phone number.</h2></div>
+    <div class="rebuilt">
+      <figure class="shots">
+        <a class="desk" href="preview/"><img src="img/rebuild-desktop.webp" width="1200" height="750" alt="The rebuilt home page on a computer, with the phone number 212 966 0483 as the headline"></a>
+        <a class="phone" href="preview/" tabindex="-1" aria-hidden="true"><img src="img/rebuild-phone.webp" width="390" height="664" alt=""></a>
+        <figcaption>A preview. Nothing on beyondcooling.com has been changed.</figcaption>
+      </figure>
+      <div>
+        <ul class="points">
+          <li>Your number is the headline. One tap or click calls you.</li>
+          <li>What you do and where you work sit right above it, with your three strongest facts: since 2013, Mitsubishi Electric Diamond Commercial Contractor, 15 equipment brands.</li>
+          <li>Then your six services, your answers, your brands, Tina Wang&rsquo;s review and a short quote form.</li>
+        </ul>
+        <a class="open" href="preview/">Open the rebuilt page</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="asks-t">
+    <div class="head"><p class="label">03 &middot; What we need from you</p><h2 id="asks-t">Seven answers only you have.</h2></div>
+    <ol class="asks">
+      <li>Are these still true: the $200 visit, visits within 2&ndash;3 business days, the Diamond Commercial Contractor status and Mitsubishi financing, and the 15 brands?</li>
+      <li>Do you offer duct cleaning?</li>
+      <li>Your hours, and whether you take emergency or after-hours calls.</li>
+      <li>An email address for the site.</li>
+      <li>Your licence and insurance line.</li>
+      <li>A few photos of real jobs.</li>
+      <li>Where quote requests should go: a text to your phone, an email, or both.</li>
+    </ol>
+  </section>
+
+  <section class="block start" aria-labelledby="start-t">
+    <div class="head"><p class="label">04 &middot; How it starts</p><h2 id="start-t">It starts with a 20-minute walk-through.</h2></div>
+    <div class="head"><span></span><p>Text me and I will walk you through the rebuilt page. If you want it, we put it on beyondcooling.com and connect the form so every request reaches your phone.</p></div>
+  </section>
+
+  <section class="close" aria-label="Get in touch">
+    <p class="again">Eight fixes for your website, already built.</p>
+    <a class="btn" href="sms:+19087658526">Text Asad: 908-765-8526</a>
+    <p class="sig">Asad Matsumoto, Kill Everything Digital &middot; <a href="tel:+19087658526">908-765-8526</a> &middot; <a href="mailto:tn@ket-digital.com">tn@ket-digital.com</a></p>
+    <p class="method">How we checked: Chrome on a Mac, at laptop and phone sizes, on December 1, 2026. We clicked each menu item, watched the first screen load, and read page weight from the browser&rsquo;s network log.</p>
+  </section>
+</main>
+
+<footer class="foot"><p>Site by <a href="https://ket-digital.com/studios/" target="_blank" rel="noopener nofollow">Kill Everything Digital (53XV Studios)</a></p></footer>
+</body>
+</html>
